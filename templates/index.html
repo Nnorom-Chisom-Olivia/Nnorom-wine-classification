@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wine Classifier</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; line-height: 1.6; }
+        .input-group { margin-bottom: 10px; }
+        label { display: inline-block; width: 200px; text-transform: capitalize; }
+        button { background: #800020; color: white; padding: 10px 20px; border: none; cursor: pointer; width: 100%; font-size: 1.1em; }
+        .result { background: #f4f4f4; padding: 15px; margin-top: 20px; border-left: 5px solid #800020; }
+    </style>
+</head>
+<body>
+    <h2>Wine Cultivar Classification</h2>
+    <form action="/predict" method="post">
+        {% for feature in features %}
+        <div class="input-group">
+            <label>{{ feature.replace('_', ' ') }}:</label>
+            <input type="number" step="any" name="{{ feature }}" required>
+        </div>
+        {% endfor %}
+        <button type="submit">Predict Cultivar</button>
+    </form>
+
+    {% if prediction_text %}
+    <div class="result">
+        <h3>{{ prediction_text }}</h3>
+    </div>
+    {% endif %}
+</body>
+</html>
